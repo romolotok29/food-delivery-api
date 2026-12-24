@@ -23,7 +23,7 @@ public class AccountLockoutService implements IAccountLockoutService {
     public void recordFailedAttempts(String emailAddress) {
 
         User user = userRepository
-                .findUserByEmailAddress(emailAddress)
+                .findByEmailAddress(emailAddress)
                 .orElseThrow(UserNotFoundException::new);
 
         int attempts = user.getFailedLoginAttempts() + 1;
@@ -40,7 +40,7 @@ public class AccountLockoutService implements IAccountLockoutService {
     public void resetLockout(String emailAddress) {
 
         User user = userRepository
-                .findUserByEmailAddress(emailAddress)
+                .findByEmailAddress(emailAddress)
                 .orElseThrow(UserNotFoundException::new);
 
         user.setFailedLoginAttempts(0);

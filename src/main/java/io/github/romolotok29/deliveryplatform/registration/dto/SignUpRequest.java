@@ -31,7 +31,7 @@ public class SignUpRequest {
     private String phoneNumber;
 
     @NotBlank(message = "This field can't be blank.")
-    @Size(min = 8, max = 20, message = "Password must be 8-18 characters long.")
+    @Size(min = 8, max = 20, message = "Password must be 8-20 characters long.")
     @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*+=]).*$",
             message = """
                     Password must contain at least one digit,\s

@@ -15,13 +15,16 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import tools.jackson.databind.json.JsonMapper;
 
 @Tag("slice")
 @WebMvcTest
-@Import({SecurityConfig.class})
+@Import(SecurityConfig.class)
 public class AbstractWebMvcTest {
 
     @Autowired protected MockMvcTester mockMvcTester;
+
+    @Autowired protected JsonMapper jsonMapper;
 
     @MockitoBean protected AccountService accountService;
 
