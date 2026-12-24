@@ -16,13 +16,13 @@ spring:
     password: ${DB_PASSWORD}
 
   jpa:
-    show-sql: true
+    show-sql: false
     open-in-view: false
     hibernate:
       ddl-auto: validate
     properties:
       hibernate:
-        format_sql: true
+        format_sql: false
         generate_statistics: true
       jakarta:
         persistence:
@@ -30,7 +30,7 @@ spring:
             mode: callback
 
   flyway:
-    enabled: false
+    enabled: true
 
   mail:
     default-encoding: UTF-8

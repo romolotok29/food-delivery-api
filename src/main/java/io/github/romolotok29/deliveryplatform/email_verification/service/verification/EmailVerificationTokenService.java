@@ -48,13 +48,10 @@ public class EmailVerificationTokenService implements IEmailVerificationTokenSer
     @Override
     public EmailVerificationToken createToken(User user, String rawToken) {
 
-        Instant now = Instant.now();
-
         return EmailVerificationToken.builder()
                 .user(user)
                 .tokenHash(hashToken(rawToken))
-                .createdAt(now)
-                .expiresAt(now.plus(15, ChronoUnit.MINUTES))
+                .expiresAt(Instant.now().plus(15, ChronoUnit.MINUTES))
                 .build();
     }
 

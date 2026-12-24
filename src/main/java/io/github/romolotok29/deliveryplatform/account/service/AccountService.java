@@ -93,7 +93,7 @@ public class AccountService implements IAccountService {
         }
 
         boolean emailAddressExists = userRepository
-                .findUserByEmailAddress(requestedNewEmail)
+                .findByEmailAddress(requestedNewEmail)
                 .isPresent();
 
         if (emailAddressExists) {

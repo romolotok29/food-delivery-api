@@ -28,7 +28,7 @@ public class ForgotPasswordService {
 
         String emailAddress = request.emailAddress();
 
-        User user = userRepository.findUserByEmailAddress(emailAddress)
+        User user = userRepository.findByEmailAddress(emailAddress)
                 .orElseThrow(UserNotFoundException::new);
 
         String rawToken = tokenService.generateToken();

@@ -21,7 +21,7 @@ import static org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTest
 public abstract class AbstractDataJpaTest {
 
     @Autowired
-    protected TestEntityManager em;
+    protected TestEntityManager tem;
 
     @Autowired
     protected UserRepository userRepository;

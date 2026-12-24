@@ -85,7 +85,7 @@ public class EmailVerificationService {
 
     public User findUserForVerification(String emailAddress) {
 
-        User user = userRepository.findUserByEmailAddress(emailAddress)
+        User user = userRepository.findByEmailAddress(emailAddress)
                 .orElseThrow(UserNotFoundException::new);
 
         if (user.isEmailVerified()) {

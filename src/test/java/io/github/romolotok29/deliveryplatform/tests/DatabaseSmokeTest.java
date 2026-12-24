@@ -1,4 +1,4 @@
-package io.github.romolotok29.deliveryplatform;
+package io.github.romolotok29.deliveryplatform.tests;
 
 import io.github.romolotok29.deliveryplatform.base.AbstractDataJpaTest;
 import org.junit.jupiter.api.Test;
@@ -10,7 +10,7 @@ public class DatabaseSmokeTest extends AbstractDataJpaTest {
     @Test
     public void shouldUseRealPostgresTest() {
 
-        Object version = em.getEntityManager()
+        Object version = tem.getEntityManager()
                 .createNativeQuery("select version()")
                 .getSingleResult();
 

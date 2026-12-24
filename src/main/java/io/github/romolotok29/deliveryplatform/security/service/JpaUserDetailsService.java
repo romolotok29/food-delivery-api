@@ -16,7 +16,7 @@ public class JpaUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String emailAddress) throws UsernameNotFoundException {
-        return userRepository.findUserByEmailAddress(emailAddress)
+        return userRepository.findByEmailAddress(emailAddress)
                 .map(SecurityUser::new)
                 .orElseThrow(() -> new UsernameNotFoundException("User with the provided email wasn't found."));
     }
